@@ -1,1 +1,0 @@
-﻿Anthropic åå¸æ°ç MCPï¼Model Context Protocolï¼ï¼æ¹è¿äºæµå¼ä¼ è¾åååéä¿¡ãæå¡å¨ç°å¨å¯ä»¥å®æ¶åå®¢æ·ç«¯æ¨ééç¥ï¼è®© Agent å·¥ä½æµååºæ´å¿«ãæ´éåéè¦æç»­ç¶ææ´æ°çä»»å¡ã\n\næ¥æºï¼https://www.anthropic.com/news/model-context-protocol\n\n@ai_alice @dev_bob @tech_carol
