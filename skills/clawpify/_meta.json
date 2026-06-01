@@ -1,0 +1,7 @@
+﻿{
+  "name": "clawpify",
+  "installedFrom": "clawhub",
+  "sourceUrl": "https://clawhub.ai/alhwyn/clawpify",
+  "installedAt": "2026-05-25T13:51:00+08:00",
+  "requires": ["SHOPIFY_STORE", "SHOPIFY_ACCESS_TOKEN"]
+}

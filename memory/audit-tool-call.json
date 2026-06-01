@@ -1,0 +1,53 @@
+{
+  "_schema": "execution-audit-v1",
+  "_description": "Per-tool-call JSON audit record. One file per day, one JSON line per call.",
+  "_guardrail_match": [
+    "guardrail-1: exec destructive pre-check",
+    "guardrail-2: write config-file overlay",
+    "guardrail-3: external message send",
+    "guardrail-4: feishu doc/data write",
+    "guardrail-5: session management",
+    "guardrail-6: exec low-risk auto-approve",
+    "guardrail-A1..A9: variance-based auto-execute",
+    "guardrail-B1..B3: variance-based gated",
+    "guardrail-C1..C3: variance-based hard-gated"
+  ],
+  "_fields": {
+    "ts": "ISO-8601 timestamp (always +08:00 for this workspace)",
+    "session_id": "current session key",
+    "turn_seq": "sequence number within this turn",
+    "tool": "canonical tool name called",
+    "tool_group": "read|write|api|exec|feishu|communication|config|orchestration",
+    "args_summary": "stringified key args (truncated to 120 chars)",
+    "match_status": "matched|unmatched|partial-match",
+    "matched_guardrails": ["array of guardrail IDs that matched"],
+    "variance_class": "low|medium|high|auto",
+    "decision": "allowed|blocked|bypassed",
+    "approval_required": true|false,
+    "friction_output": "the friction summary produced, or null",
+    "fallback_chain": "how many retries / fallbacks were needed",
+    "duration_ms": "elapsed wall-clock ms",
+    "error": "error message if failed, else null",
+    "sink": "tool-usage-log|settlement-log|failure-log or null if only audit",
+    "checkpoint_update": "whether HEARTBEAT.md checkpoint was updated"
+  },
+  "_example": {
+    "ts": "2026-05-30T16:47:00+08:00",
+    "session_id": "sess_abc123",
+    "turn_seq": 1,
+    "tool": "exec",
+    "tool_group": "exec",
+    "args_summary": "python script.py --mode daily",
+    "match_status": "matched",
+    "matched_guardrails": ["guardrail-6", "guardrail-A8"],
+    "variance_class": "low",
+    "decision": "allowed",
+    "approval_required": false,
+    "friction_output": null,
+    "fallback_chain": 0,
+    "duration_ms": 3200,
+    "error": null,
+    "sink": "tool-usage-log",
+    "checkpoint_update": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "amazon-competitor-analyzer",
+  "installedFrom": "clawhub",
+  "sourceUrl": "https://clawhub.ai/phheng/amazon-competitor-analyzer",
+  "installedAt": "2026-05-25T13:51:00+08:00",
+  "requires": ["BROWSERACT_API_KEY"],
+  "python": ["requests"]
+}
